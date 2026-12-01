@@ -18,6 +18,8 @@ package com.android.contacts.preference;
 
 import android.content.res.Configuration;
 import android.database.Cursor;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.preference.PreferenceActivity;
 import android.provider.ContactsContract.DisplayNameSources;
@@ -73,7 +75,9 @@ public final class ContactsPreferenceActivity extends PreferenceActivity
         final ActionBar actionBar = mCompatDelegate.getSupportActionBar();
         if (actionBar != null) {
             actionBar.setDisplayOptions(ActionBar.DISPLAY_HOME_AS_UP, ActionBar.DISPLAY_HOME_AS_UP);
+            actionBar.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
         }
+        LightningSettingsStyle.apply(this);
 
         mProviderStatusWatcher = ProviderStatusWatcher.getInstance(this);
 
