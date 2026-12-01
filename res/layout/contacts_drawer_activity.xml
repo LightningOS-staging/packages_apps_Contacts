@@ -24,6 +24,15 @@
     android:fitsSystemWindows="true"
     tools:openDrawer="start">
 
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/expressive_background">
+
+    <com.android.contacts.widget.GlassBackdropView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
     <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
         android:id="@+id/fragment_container"
         android:orientation="vertical"
@@ -38,8 +47,9 @@
             android:id="@+id/content_frame"
             android:layout_width="match_parent"
             android:layout_height="fill_parent"
-            android:background="?android:attr/windowBackground" />
+            android:background="@android:color/transparent" />
     </LinearLayout>
+    </FrameLayout>
 
     <fragment
         android:id="@+id/drawer"

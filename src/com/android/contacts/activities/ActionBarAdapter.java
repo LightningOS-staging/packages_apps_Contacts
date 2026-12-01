@@ -372,7 +372,7 @@ public class ActionBarAdapter implements OnCloseListener {
         final boolean isTabHeightChanging = isSearchModeChanging || isSelectionModeChanging;
 
         // Update toolbar and status bar color.
-        mToolBarFrame.setBackgroundColor(MaterialColorMapUtils.getToolBarColor(mActivity));
+        mToolBarFrame.setBackgroundResource(R.drawable.expressive_glass_pill_strong);
         updateStatusBarColor(isSelectionModeChanging && !isSearchModeChanging);
 
         // When skipAnimation=true, it is possible that we will switch from search mode
