@@ -26,6 +26,7 @@ import android.graphics.Color;
 import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.provider.ContactsContract;
 import android.provider.ContactsContract.Contacts;
@@ -251,6 +252,9 @@ public class ContactListItemView extends ViewGroup
     private boolean mAdjustSelectionBoundsEnabled = true;
 
     private Rect mBoundsWithoutHeader = new Rect();
+    private GradientDrawable mGlassBackground;
+    private boolean mGlassFirst;
+    private boolean mGlassLast;
 
     /** A helper used to highlight a prefix in a text field. */
     private final TextHighlighter mTextHighlighter;
@@ -637,6 +641,7 @@ public class ContactListItemView extends ViewGroup
         }
 
         mBoundsWithoutHeader.set(left + leftBound, topBound, left + rightBound, bottomBound);
+        layoutGlassBackground(width, height, leftBound, rightBound, isLayoutRtl);
         mLeftOffset = left + leftBound;
         mRightOffset = left + rightBound;
         if (isLayoutRtl) {
@@ -967,6 +972,9 @@ public class ContactListItemView extends ViewGroup
 
     @Override
     public void dispatchDraw(Canvas canvas) {
+        if (mGlassBackground != null) {
+            mGlassBackground.draw(canvas);
+        }
         if (mActivatedStateSupported && isActivated()) {
             mActivatedBackgroundDrawable.draw(canvas);
         }
@@ -977,6 +985,43 @@ public class ContactListItemView extends ViewGroup
     /**
      * Sets section header or makes it invisible if the title is null.
      */
+    public void setGlassPlacement(boolean first, boolean last) {
+        if (mGlassBackground != null && mGlassFirst == first && mGlassLast == last) {
+            return;
+        }
+        mGlassFirst = first;
+        mGlassLast = last;
+        float density = getResources().getDisplayMetrics().density;
+        float outer = getResources().getDimension(R.dimen.expressive_row_outer_radius);
+        float inner = getResources().getDimension(R.dimen.expressive_row_inner_radius);
+        float top = first ? outer : inner;
+        float bottom = last ? outer : inner;
+        mGlassBackground = new GradientDrawable();
+        mGlassBackground.setCornerRadii(
+                new float[] {top, top, top, top, bottom, bottom, bottom, bottom});
+        mGlassBackground.setColor(getContext().getColor(R.color.expressive_glass));
+        mGlassBackground.setStroke(Math.max(1, (int) density),
+                getContext().getColor(R.color.expressive_glass_stroke));
+        requestLayout();
+        invalidate();
+    }
+
+    private void layoutGlassBackground(int width, int height, int leftBound, int rightBound,
+            boolean isLayoutRtl) {
+        if (mGlassBackground == null) {
+            return;
+        }
+        float density = getResources().getDisplayMetrics().density;
+        int inset = Math.round(8 * density);
+        int halfGap = Math.round(1.5f * density);
+        int cardLeft = Math.max(0, (isLayoutRtl ? getPaddingLeft() : leftBound) - inset);
+        int cardRight = Math.min(width,
+                (isLayoutRtl ? rightBound : width - getPaddingRight()) + inset);
+        int cardTop = mGlassFirst ? Math.round(4 * density) : halfGap;
+        int cardBottom = height - (mGlassLast ? Math.round(4 * density) : halfGap);
+        mGlassBackground.setBounds(cardLeft, cardTop, cardRight, cardBottom);
+    }
+
     public void setSectionHeader(String title) {
         if (title != null) {
             // Empty section title is the favorites so show the star here.
