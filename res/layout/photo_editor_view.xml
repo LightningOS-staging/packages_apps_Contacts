@@ -20,6 +20,12 @@
         android:id="@+id/photo_editor"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:layout_marginStart="@dimen/expressive_screen_margin"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="@dimen/expressive_screen_margin"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/expressive_photo_shape"
+        android:clipToOutline="true"
         android:layout_gravity="center_horizontal">
 
     <com.android.contacts.widget.QuickContactImageView

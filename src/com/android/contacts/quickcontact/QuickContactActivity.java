@@ -40,6 +40,7 @@ import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
+import android.graphics.Outline;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.BitmapDrawable;
@@ -90,6 +91,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.view.View.OnCreateContextMenuListener;
+import android.view.ViewOutlineProvider;
 import android.view.WindowManager;
 import android.widget.Toast;
 import android.widget.Toolbar;
@@ -740,6 +742,17 @@ public class QuickContactActivity extends ContactsActivity {
         mMaterialColorMapUtils = new MaterialColorMapUtils(getResources());
 
         mScroller = (MultiShrinkScroller) findViewById(R.id.multiscroller);
+        final View headerView = findViewById(R.id.toolbar_parent);
+        final int headerRadius = getResources().getDimensionPixelSize(
+                R.dimen.expressive_glass_radius_large);
+        headerView.setOutlineProvider(new ViewOutlineProvider() {
+            @Override
+            public void getOutline(View view, Outline outline) {
+                outline.setRoundRect(0, -headerRadius, view.getWidth(), view.getHeight(),
+                        headerRadius);
+            }
+        });
+        headerView.setClipToOutline(true);
 
         mContactCard = (ExpandingEntryCardView) findViewById(R.id.communication_card);
         mNoContactDetailsCard = (ExpandingEntryCardView) findViewById(R.id.no_contact_data_card);
