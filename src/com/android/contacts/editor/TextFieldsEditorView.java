@@ -306,6 +306,10 @@ public class TextFieldsEditorView extends LabeledEditorView {
             fieldView.setTextSize(TypedValue.COMPLEX_UNIT_PX,
                     getResources().getDimension(R.dimen.editor_form_text_size));
             fieldView.setHintTextColor(mHintTextColorUnfocused);
+            fieldView.setBackgroundResource(R.drawable.expressive_editor_field);
+            final int fieldPadding = getResources().getDimensionPixelSize(
+                    R.dimen.expressive_screen_margin);
+            fieldView.setPaddingRelative(fieldPadding, fieldPadding, fieldPadding, fieldPadding);
             mFieldEditTexts[index] = fieldView;
             fieldView.setId(vig.getId(state, kind, entry, index));
             if (field.titleRes > 0) {
