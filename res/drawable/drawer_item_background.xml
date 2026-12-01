@@ -17,6 +17,6 @@
 
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
   <item android:state_activated="true"
-        android:drawable="@color/drawer_selected_color"/>
-  <item android:drawable="@drawable/ripple_background" />
+        android:drawable="@drawable/expressive_drawer_item_selected"/>
+  <item android:drawable="@drawable/expressive_drawer_item_ripple" />
 </selector>
