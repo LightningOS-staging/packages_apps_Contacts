@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 LightningOS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+  <style name="PeopleThemeBase" parent="@android:style/Theme.Material.Light.DarkActionBar"/>
+  <style name="ContactsDialogThemeBase" parent="@android:style/Theme.Material.Light.Dialog"/>
+  <style name="ContactsActionBarThemeOverlay" parent="@style/ThemeOverlay.AppCompat.DayNight.ActionBar">
+    <item name="colorControlNormal">@color/expressive_on_surface</item>
+    <item name="android:textColorPrimary">@color/expressive_on_surface</item>
+  </style>
+  <style name="ExpressivePopupMenu" parent="@style/Widget.AppCompat.Light.PopupMenu.Overflow">
+    <item name="android:popupBackground">@drawable/expressive_popup_background</item>
+    <item name="android:popupElevation">6dp</item>
+  </style>
+</resources>

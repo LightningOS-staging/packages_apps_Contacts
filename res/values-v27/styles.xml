@@ -1,7 +1,7 @@
 <resources>
 
-    <style name="PeopleTheme" parent="@android:style/Theme.Material.Light.DarkActionBar">
-        <item name="android:forceDarkAllowed">true</item>
+    <style name="PeopleTheme" parent="@style/PeopleThemeBase">
+        <item name="android:forceDarkAllowed">false</item>
         <item name="android:actionBarStyle">@style/ContactsActionBarStyle</item>
         <!-- Style for the overflow button in the actionbar. -->
         <item name="android:actionOverflowButtonStyle">@style/ContactsActionBarOverflowQP</item>
@@ -12,7 +12,7 @@
         <item name="android:listViewStyle">@style/ListViewStyle</item>
         <item name="android:windowBackground">@color/background_primary</item>
         <item name="android:colorPrimaryDark">@color/primary_color_dark</item>
-        <item name="android:colorPrimary">@color/primary_color</item>
+        <item name="android:colorPrimary">@color/actionbar_background_color</item>
         <item name="android:colorAccent">@color/primary_color</item>
         <item name="android:alertDialogTheme">@style/ContactsAlertDialogTheme</item>
         <item name="list_item_height">@dimen/contact_browser_list_item_height</item>
@@ -53,8 +53,10 @@
         <item name="android:windowLightNavigationBar">true</item>
     </style>
 
-    <style name="PeopleThemeAppCompat" parent="Theme.AppCompat.Light.DarkActionBar">
-        <item name="android:forceDarkAllowed">true</item>
+    <style name="PeopleThemeAppCompat" parent="Theme.AppCompat.DayNight.DarkActionBar">
+        <item name="actionOverflowMenuStyle">@style/ExpressivePopupMenu</item>
+        <item name="android:popupMenuStyle">@style/ExpressivePopupMenu</item>
+        <item name="android:forceDarkAllowed">false</item>
         <!-- Styles that require AppCompat compatibility, remember to update both sets -->
         <item name="android:actionBarStyle">@style/ContactsActionBarStyleAppCompat</item>
         <item name="actionBarStyle">@style/ContactsActionBarStyleAppCompat</item>
@@ -72,8 +74,9 @@
         <item name="android:windowBackground">@color/background_primary</item>
         <item name="android:colorPrimaryDark">@color/primary_color_dark</item>
         <item name="colorPrimaryDark">@color/primary_color_dark</item>
-        <item name="android:colorPrimary">@color/primary_color</item>
-        <item name="colorPrimary">@color/primary_color</item>
+        <item name="android:colorPrimary">@color/actionbar_background_color</item>
+        <item name="colorPrimary">@color/actionbar_background_color</item>
+        <item name="actionBarTheme">@style/ContactsActionBarThemeOverlay</item>
         <item name="android:colorAccent">@color/primary_color</item>
         <item name="colorAccent">@color/primary_color</item>
         <item name="android:alertDialogTheme">@style/ContactsAlertDialogThemeAppCompat</item>

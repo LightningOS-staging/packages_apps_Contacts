@@ -39,7 +39,7 @@
         </item>
     </style>
 
-    <style name="PeopleTheme" parent="@android:style/Theme.Material.Light.DarkActionBar">
+    <style name="PeopleTheme" parent="@style/PeopleThemeBase">
         <item name="android:actionBarStyle">@style/ContactsActionBarStyle</item>
         <!-- Style for the overflow button in the actionbar. -->
         <item name="android:actionOverflowButtonStyle">@style/ContactsActionBarOverflowQP</item>
@@ -50,7 +50,7 @@
         <item name="android:listViewStyle">@style/ListViewStyle</item>
         <item name="android:windowBackground">@color/background_primary</item>
         <item name="android:colorPrimaryDark">@color/primary_color_dark</item>
-        <item name="android:colorPrimary">@color/primary_color</item>
+        <item name="android:colorPrimary">@color/actionbar_background_color</item>
         <item name="android:colorAccent">@color/primary_color</item>
         <item name="android:alertDialogTheme">@style/ContactsAlertDialogTheme</item>
         <item name="list_item_height">@dimen/contact_browser_list_item_height</item>
@@ -92,17 +92,24 @@
     <style name="LaunchScreenTheme" parent="Theme.AppCompat.DayNight.DarkActionBar">
         <item name="android:windowBackground">@drawable/quantum_launchscreen_contacts</item>
         <item name="colorPrimaryDark">@color/primary_color_dark</item>
-        <item name="colorPrimary">@color/primary_color</item>
+        <item name="colorPrimary">@color/actionbar_background_color</item>
+        <item name="actionBarTheme">@style/ContactsActionBarThemeOverlay</item>
     </style>
 
     <style name="PeopleActivityTheme" parent="@style/PeopleThemeAppCompat">
-        <item name="android:forceDarkAllowed">true</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:windowLightStatusBar">@bool/expressive_light_bars</item>
+        <item name="android:windowLightNavigationBar">@bool/expressive_light_bars</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="contact_browser_background">@android:color/transparent</item>
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="android:listSelector">?android:attr/listChoiceBackgroundIndicator</item>
     </style>
 
-    <style name="PeopleThemeAppCompat" parent="Theme.AppCompat.Light.DarkActionBar">
+    <style name="PeopleThemeAppCompat" parent="Theme.AppCompat.DayNight.DarkActionBar">
+        <item name="actionOverflowMenuStyle">@style/ExpressivePopupMenu</item>
+        <item name="android:popupMenuStyle">@style/ExpressivePopupMenu</item>
         <!-- Styles that require AppCompat compatibility, remember to update both sets -->
         <item name="android:actionBarStyle">@style/ContactsActionBarStyleAppCompat</item>
         <item name="actionBarStyle">@style/ContactsActionBarStyleAppCompat</item>
@@ -120,8 +127,9 @@
         <item name="android:windowBackground">@color/background_primary</item>
         <item name="android:colorPrimaryDark">@color/primary_color_dark</item>
         <item name="colorPrimaryDark">@color/primary_color_dark</item>
-        <item name="android:colorPrimary">@color/primary_color</item>
-        <item name="colorPrimary">@color/primary_color</item>
+        <item name="android:colorPrimary">@color/actionbar_background_color</item>
+        <item name="colorPrimary">@color/actionbar_background_color</item>
+        <item name="actionBarTheme">@style/ContactsActionBarThemeOverlay</item>
         <item name="android:colorAccent">@color/primary_color</item>
         <item name="colorAccent">@color/primary_color</item>
         <item name="android:alertDialogTheme">@style/ContactsAlertDialogThemeAppCompat</item>
@@ -182,8 +190,8 @@
 
     <style name="DrawerArrowStyle" parent="Widget.AppCompat.DrawerArrowToggle">
         <item name="spinBars">false</item>
-        <item name="color">@android:color/white</item>
-        <item name="android:color">@android:color/white</item>
+        <item name="color">@color/expressive_on_surface</item>
+        <item name="android:color">@color/expressive_on_surface</item>
     </style>
 
     <!-- Use the non-light style so that the up button & icons aren't black. If we use the
@@ -328,15 +336,21 @@
 
     <!-- Inherit from Theme.Material.Light.Dialog instead of Theme.Material.Light.Dialog.Alert
         since the Alert dialog is private. They are identical anyway. -->
-    <style name="ContactsAlertDialogTheme" parent="@android:style/Theme.Material.Light.Dialog">
+    <style name="ContactsAlertDialogTheme" parent="@style/ContactsDialogThemeBase">
+        <item name="android:windowBackground">@drawable/expressive_dialog_background</item>
+        <item name="android:windowBackgroundBlurRadius">@dimen/expressive_frosted_blur_radius</item>
+        <item name="android:backgroundDimAmount">0.25</item>
+        <item name="android:forceDarkAllowed">false</item>
         <item name="android:colorAccent">@color/primary_color</item>
-        <item name="android:windowBackground">@drawable/dialog_background</item>
     </style>
 
-    <style name="ContactsAlertDialogThemeAppCompat" parent="Theme.AppCompat.Light.Dialog.MinWidth">
+    <style name="ContactsAlertDialogThemeAppCompat" parent="Theme.AppCompat.DayNight.Dialog.MinWidth">
+        <item name="android:windowBackground">@drawable/expressive_dialog_background</item>
+        <item name="android:windowBackgroundBlurRadius">@dimen/expressive_frosted_blur_radius</item>
+        <item name="android:backgroundDimAmount">0.25</item>
+        <item name="android:forceDarkAllowed">false</item>
         <item name="android:colorAccent">@color/primary_color</item>
         <item name="colorAccent">@color/primary_color</item>
-        <item name="android:windowBackground">@drawable/dialog_background</item>
     </style>
 
     <style name="EditKindIconStyle">
@@ -472,7 +486,7 @@ background and text color. See also android:style/Widget.Holo.TextView.ListSepar
         <item name="android:windowIsFloating">true</item>
     </style>
 
-    <style name="Theme.CallSubjectDialogTheme" parent="@android:style/Theme.Material.Light.Dialog">
+    <style name="Theme.CallSubjectDialogTheme" parent="@style/ContactsDialogThemeBase">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">match_parent</item>
 
