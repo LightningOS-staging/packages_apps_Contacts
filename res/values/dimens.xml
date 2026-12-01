@@ -311,9 +311,9 @@
     <item name="letter_to_tile_ratio" type="dimen">67%</item>
 
     <!-- Height of the floating action button -->
-    <dimen name="floating_action_button_height">56dp</dimen>
+    <dimen name="floating_action_button_height">72dp</dimen>
     <!-- Width of the floating action button -->
-    <dimen name="floating_action_button_width">56dp</dimen>
+    <dimen name="floating_action_button_width">72dp</dimen>
     <!-- Z translation of the floating action button -->
     <dimen name="floating_action_button_translation_z">8dp</dimen>
     <!-- Padding to be applied to the bottom of lists to make space for the floating action
