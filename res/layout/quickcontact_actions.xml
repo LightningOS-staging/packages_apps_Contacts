@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 LightningOS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/quick_actions"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="9dp"
+    android:paddingEnd="9dp"
+    android:paddingBottom="8dp"
+    android:visibility="gone">
+
+  <TextView
+      android:id="@+id/action_call"
+      style="@style/ExpressiveQuickAction"
+      android:drawableTop="@drawable/quantum_ic_phone_vd_theme_24"
+      android:text="@string/expressive_action_call"/>
+
+  <TextView
+      android:id="@+id/action_text"
+      style="@style/ExpressiveQuickAction"
+      android:drawableTop="@drawable/quantum_ic_message_vd_theme_24"
+      android:text="@string/expressive_action_text"/>
+
+  <TextView
+      android:id="@+id/action_video"
+      style="@style/ExpressiveQuickAction"
+      android:drawableTop="@drawable/quantum_ic_videocam_vd_theme_24"
+      android:text="@string/expressive_action_video"/>
+
+  <TextView
+      android:id="@+id/action_email"
+      style="@style/ExpressiveQuickAction"
+      android:drawableTop="@drawable/quantum_ic_email_vd_theme_24"
+      android:text="@string/expressive_action_email"/>
+</LinearLayout>

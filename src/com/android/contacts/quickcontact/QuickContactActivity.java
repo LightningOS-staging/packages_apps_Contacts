@@ -14,9 +14,14 @@
 * See the License for the specific language governing permissions and
 * limitations under the License.
 */
+/*
+ * SPDX-FileCopyrightText: 2026 LightningOS
+ * SPDX-License-Identifier: Apache-2.0
+ */
 
 package com.android.contacts.quickcontact;
 
+import com.android.contacts.widget.ExpressiveMenuSheet;
 import android.accounts.Account;
 import android.animation.ArgbEvaluator;
 import android.animation.ObjectAnimator;
@@ -1105,7 +1110,34 @@ public class QuickContactActivity extends ContactsActivity {
         final List<DataItem> emailDataItems = dataItemsMap.get(Email.CONTENT_ITEM_TYPE);
         mOnlyOneEmail = emailDataItems != null && emailDataItems.size() == 1;
 
+        bindQuickActions(phoneDataItems, emailDataItems);
         populateContactAndAboutCard(cp2DataCardModel, /* shouldAddPhoneticName */ true);
+    }
+
+    private void bindQuickActions(List<DataItem> phones, List<DataItem> emails) {
+        final String number = phones == null ? null : ((PhoneDataItem) phones.get(0)).getNumber();
+        final String email = emails == null ? null : ((EmailDataItem) emails.get(0)).getData();
+        final boolean video = number != null && (CallUtil.getVideoCallingAvailability(this)
+                & CallUtil.VIDEO_CALLING_ENABLED) != 0;
+        bindQuickAction(R.id.action_call,
+                number == null ? null : CallUtil.getCallIntent(number));
+        bindQuickAction(R.id.action_text, number == null ? null : new Intent(
+                Intent.ACTION_SENDTO, Uri.fromParts(ContactsUtils.SCHEME_SMSTO, number, null)));
+        bindQuickAction(R.id.action_video, video
+                ? CallUtil.getVideoCallIntent(number, getClass().getName()) : null);
+        bindQuickAction(R.id.action_email, TextUtils.isEmpty(email) ? null : new Intent(
+                Intent.ACTION_SENDTO, Uri.fromParts(ContactsUtils.SCHEME_MAILTO, email, null)));
+        findViewById(R.id.quick_actions).setVisibility(
+                number == null && TextUtils.isEmpty(email) ? View.GONE : View.VISIBLE);
+    }
+
+    private void bindQuickAction(int id, Intent intent) {
+        final View action = findViewById(id);
+        action.setVisibility(intent == null ? View.GONE : View.VISIBLE);
+        action.setOnClickListener(view -> {
+            mHasIntentLaunched = true;
+            ImplicitIntentsUtil.startActivityInAppIfPossible(this, intent);
+        });
     }
 
     private void showActivity() {
@@ -2717,6 +2749,7 @@ public class QuickContactActivity extends ContactsActivity {
 
             final MenuItem helpMenu = menu.findItem(R.id.menu_help);
             helpMenu.setVisible(HelpUtils.isHelpAndFeedbackAvailable());
+            ExpressiveMenuSheet.collapse(this, menu, R.id.menu_star, R.id.menu_edit);
 
             return true;
         }
