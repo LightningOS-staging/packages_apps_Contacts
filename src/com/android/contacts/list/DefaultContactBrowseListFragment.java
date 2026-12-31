@@ -13,8 +13,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * SPDX-FileCopyrightText: 2026 LightningOS
+ * SPDX-License-Identifier: Apache-2.0
+ */
 package com.android.contacts.list;
 
+import android.widget.LinearLayout;
 import android.accounts.Account;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
@@ -106,6 +111,7 @@ public class DefaultContactBrowseListFragment extends ContactBrowseListFragment
     private static final int ACTIVITY_REQUEST_CODE_SHARE = 0;
 
     private View mSearchHeaderView;
+    private PeopleHeader mPeopleHeader;
     private View mSearchProgress;
     private View mEmptyAccountView;
     private View mEmptyHomeView;
@@ -325,6 +331,9 @@ public class DefaultContactBrowseListFragment extends ContactBrowseListFragment
     }
 
     private void bindListHeader(int numberOfContacts) {
+        if (mPeopleHeader != null) {
+            mPeopleHeader.bind(isSearchMode(), numberOfContacts);
+        }
         final ContactListFilter filter = getFilter();
         // If the phone has at least one Google account whose sync status is unsyncable or pending
         // or active, we have to make mAccountFilterContainer visible.
@@ -520,7 +529,12 @@ public class DefaultContactBrowseListFragment extends ContactBrowseListFragment
         // it invisible later. See checkHeaderViewVisibility()
         final FrameLayout headerContainer = new FrameLayout(inflater.getContext());
         mSearchHeaderView = inflater.inflate(R.layout.search_header, null, false);
-        headerContainer.addView(mSearchHeaderView);
+        final LinearLayout headerColumn = new LinearLayout(inflater.getContext());
+        headerColumn.setOrientation(LinearLayout.VERTICAL);
+        mPeopleHeader = new PeopleHeader(getActivity(), headerColumn,
+                () -> mActionBarAdapter.setSearchMode(true));
+        headerColumn.addView(mSearchHeaderView);
+        headerContainer.addView(headerColumn);
         getListView().addHeaderView(headerContainer, null, false);
         checkHeaderViewVisibility();
 
@@ -699,6 +713,7 @@ public class DefaultContactBrowseListFragment extends ContactBrowseListFragment
                         mActivity.getToolbar(),
                         R.string.enter_contact_name);
         mActionBarAdapter.setShowHomeIcon(true);
+        mActionBarAdapter.setFlat(true);
         initializeActionBarAdapter(savedInstanceState);
         if (isSearchMode()) {
             mActionBarAdapter.setFocusOnSearchView();
@@ -794,6 +809,9 @@ public class DefaultContactBrowseListFragment extends ContactBrowseListFragment
     @Override
     public void onResume() {
         super.onResume();
+        if (mPeopleHeader != null) {
+            mPeopleHeader.loadFavorites();
+        }
         configureFragment();
         maybeShowHamburgerFeatureHighlight();
         // Re-register the listener, which may have been cleared when onSaveInstanceState was
@@ -842,6 +860,9 @@ public class DefaultContactBrowseListFragment extends ContactBrowseListFragment
     @Override
     protected void setSearchMode(boolean flag) {
         super.setSearchMode(flag);
+        if (mPeopleHeader != null) {
+            mPeopleHeader.setVisible(!flag);
+        }
         checkHeaderViewVisibility();
         if (!flag) showSearchProgress(false);
     }

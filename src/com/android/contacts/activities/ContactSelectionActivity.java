@@ -13,9 +13,15 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * SPDX-FileCopyrightText: 2026 LightningOS
+ * SPDX-License-Identifier: Apache-2.0
+ */
 
 package com.android.contacts.activities;
 
+import android.database.Cursor;
+import android.content.ContentUris;
 import android.app.Fragment;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
@@ -131,6 +137,7 @@ public class ContactSelectionActivity extends AppCompatContactsActivity
         }
 
         setContentView(R.layout.contact_picker);
+        getWindow().getDecorView().setBackgroundColor(getColor(R.color.expressive_background));
 
         if (mActionCode != mRequest.getActionCode()) {
             mActionCode = mRequest.getActionCode();
@@ -384,6 +391,7 @@ public class ContactSelectionActivity extends AppCompatContactsActivity
                 {
                     JoinContactListFragment joinFragment = new JoinContactListFragment();
                     joinFragment.setTargetContactId(getTargetContactId());
+                    showJoinBanner();
                     joinFragment.setListType(ListEvent.ListType.PICK_JOIN);
                     mListFragment = joinFragment;
                     break;
@@ -692,6 +700,18 @@ public class ContactSelectionActivity extends AppCompatContactsActivity
     public void onClick(View view) {
         if (view.getId() == R.id.floating_action_button) {
             startCreateNewContactActivity();
+        }
+    }
+
+    private void showJoinBanner() {
+        try (Cursor cursor = getContentResolver().query(
+                ContentUris.withAppendedId(Contacts.CONTENT_URI, getTargetContactId()),
+                new String[] {Contacts.DISPLAY_NAME_PRIMARY}, null, null, null)) {
+            if (cursor != null && cursor.moveToFirst()) {
+                final TextView banner = findViewById(R.id.join_banner);
+                banner.setText(getString(R.string.expressive_join_banner, cursor.getString(0)));
+                banner.setVisibility(View.VISIBLE);
+            }
         }
     }
 

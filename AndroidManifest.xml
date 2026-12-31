@@ -13,6 +13,10 @@
      See the License for the specific language governing permissions and
      limitations under the License.
 -->
+<!--
+     SPDX-FileCopyrightText: 2026 LightningOS
+     SPDX-License-Identifier: Apache-2.0
+-->
 
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
           package="com.android.contacts"
@@ -255,6 +259,17 @@
             android:exported="true"
             android:targetActivity=".activities.PeopleActivity"
             />
+
+        <activity
+            android:name=".activities.ContactsHubActivity"
+            android:exported="false"
+            android:theme="@style/PeopleTheme"/>
+
+        <activity
+            android:name=".activities.DuplicatesActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:theme="@style/PeopleTheme"/>
 
         <!-- Used to set options -->
         <activity

@@ -13,6 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * SPDX-FileCopyrightText: 2026 LightningOS
+ * SPDX-License-Identifier: Apache-2.0
+ */
 
 package com.android.contacts.list;
 
@@ -100,6 +104,7 @@ public class CustomContactListFilterActivity extends Activity implements
     protected void onCreate(Bundle icicle) {
         super.onCreate(icicle);
         setContentView(R.layout.contact_list_filter_custom);
+        getWindow().getDecorView().setBackgroundColor(getColor(R.color.expressive_background));
 
         mList = (ExpandableListView) findViewById(android.R.id.list);
         mList.setOnChildClickListener(this);

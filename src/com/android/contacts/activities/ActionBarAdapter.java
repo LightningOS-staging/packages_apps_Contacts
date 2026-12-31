@@ -13,6 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * SPDX-FileCopyrightText: 2026 LightningOS
+ * SPDX-License-Identifier: Apache-2.0
+ */
 
 package com.android.contacts.activities;
 
@@ -77,6 +81,7 @@ public class ActionBarAdapter implements OnCloseListener {
     private static final String EXTRA_KEY_SELECTED_MODE = "navBar.selectionMode";
 
     private boolean mSelectionMode;
+    private boolean mFlat;
     private boolean mSearchMode;
     private String mQueryString;
 
@@ -129,6 +134,25 @@ public class ActionBarAdapter implements OnCloseListener {
 
     public void setShowHomeIcon(boolean showHomeIcon) {
         mShowHomeIcon = showHomeIcon;
+    }
+
+    public void setFlat(boolean flat) {
+        mFlat = flat;
+    }
+
+    public void refresh() {
+        updateBackground();
+        updateDisplayOptions(false);
+    }
+
+    private void updateBackground() {
+        if (mSelectionMode) {
+            mToolBarFrame.setBackgroundResource(R.drawable.expressive_selection_bar);
+        } else if (mFlat && !mSearchMode) {
+            mToolBarFrame.setBackground(null);
+        } else {
+            mToolBarFrame.setBackgroundResource(R.drawable.expressive_glass_pill_strong);
+        }
     }
 
     public void setShowHomeAsUp(boolean showHomeAsUp) {
@@ -332,10 +356,16 @@ public class ActionBarAdapter implements OnCloseListener {
             mToolbar.setContentInsetsRelative(0, mToolbar.getContentInsetEnd());
         }
         if (!isSearchOrSelectionMode) {
-            newFlags |= ActionBar.DISPLAY_SHOW_TITLE;
+            if (!mFlat) {
+                newFlags |= ActionBar.DISPLAY_SHOW_TITLE;
+            }
             mToolbar.setContentInsetsRelative(mMaxToolbarContentInsetStart,
                     mToolbar.getContentInsetEnd());
-            mToolbar.setNavigationIcon(R.drawable.quantum_ic_menu_vd_theme_24);
+            if (mShowHomeAsUp) {
+                mToolbar.setNavigationIcon(R.drawable.quantum_ic_arrow_back_vd_theme_24);
+            } else {
+                mToolbar.setNavigationIcon(null);
+            }
         } else {
             mToolbar.setNavigationIcon(null);
         }
@@ -372,7 +402,7 @@ public class ActionBarAdapter implements OnCloseListener {
         final boolean isTabHeightChanging = isSearchModeChanging || isSelectionModeChanging;
 
         // Update toolbar and status bar color.
-        mToolBarFrame.setBackgroundResource(R.drawable.expressive_glass_pill_strong);
+        updateBackground();
         updateStatusBarColor(isSelectionModeChanging && !isSearchModeChanging);
 
         // When skipAnimation=true, it is possible that we will switch from search mode

@@ -13,6 +13,10 @@
      See the License for the specific language governing permissions and
      limitations under the License.
 -->
+<!--
+     SPDX-FileCopyrightText: 2026 LightningOS
+     SPDX-License-Identifier: Apache-2.0
+-->
 
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/list_container"
@@ -23,5 +27,16 @@
     <include
         layout="@layout/people_activity_toolbar"
         android:id="@+id/toolbar_parent" />
+
+    <TextView
+        android:id="@+id/join_banner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="12dp"
+        android:background="@drawable/expressive_selection_bar"
+        android:padding="18dp"
+        android:textColor="@color/expressive_on_primary_container"
+        android:textStyle="bold"
+        android:visibility="gone" />
 
 </LinearLayout>

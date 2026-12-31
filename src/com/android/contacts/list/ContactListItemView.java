@@ -13,6 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * SPDX-FileCopyrightText: 2026 LightningOS
+ * SPDX-License-Identifier: Apache-2.0
+ */
 
 package com.android.contacts.list;
 
@@ -26,7 +30,6 @@ import android.graphics.Color;
 import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.provider.ContactsContract;
 import android.provider.ContactsContract.Contacts;
@@ -57,6 +60,7 @@ import com.android.contacts.R;
 import com.android.contacts.compat.CompatUtils;
 import com.android.contacts.compat.PhoneNumberUtilsCompat;
 import com.android.contacts.format.TextHighlighter;
+import com.android.contacts.widget.ExpressiveShapes;
 import com.android.contacts.util.ContactDisplayUtils;
 import com.android.contacts.util.SearchUtil;
 import com.android.contacts.util.ViewUtil;
@@ -252,7 +256,8 @@ public class ContactListItemView extends ViewGroup
     private boolean mAdjustSelectionBoundsEnabled = true;
 
     private Rect mBoundsWithoutHeader = new Rect();
-    private GradientDrawable mGlassBackground;
+    private Drawable mGlassBackground;
+    private boolean mGlassSelected;
     private boolean mGlassFirst;
     private boolean mGlassLast;
 
@@ -991,19 +996,41 @@ public class ContactListItemView extends ViewGroup
         }
         mGlassFirst = first;
         mGlassLast = last;
-        float density = getResources().getDisplayMetrics().density;
-        float outer = getResources().getDimension(R.dimen.expressive_row_outer_radius);
-        float inner = getResources().getDimension(R.dimen.expressive_row_inner_radius);
-        float top = first ? outer : inner;
-        float bottom = last ? outer : inner;
-        mGlassBackground = new GradientDrawable();
-        mGlassBackground.setCornerRadii(
-                new float[] {top, top, top, top, bottom, bottom, bottom, bottom});
-        mGlassBackground.setColor(getContext().getColor(R.color.expressive_glass));
-        mGlassBackground.setStroke(Math.max(1, (int) density),
-                getContext().getColor(R.color.expressive_glass_stroke));
+        updateGlassBackground();
         requestLayout();
         invalidate();
+    }
+
+    public void setGlassSelected(boolean selected) {
+        if (mGlassSelected != selected) {
+            mGlassSelected = selected;
+            if (mGlassBackground != null) {
+                updateGlassBackground();
+            }
+        }
+    }
+
+    private void updateGlassBackground() {
+        final int index = (mGlassFirst ? 0 : 2) + (mGlassLast ? 0 : 1);
+        final int[] normal = {
+            R.drawable.expressive_glass_row_single, R.drawable.expressive_glass_row_top,
+            R.drawable.expressive_glass_row_bottom, R.drawable.expressive_glass_row_middle};
+        final int[] selected = {
+            R.drawable.expressive_row_selected_single, R.drawable.expressive_row_selected_top,
+            R.drawable.expressive_row_selected_bottom, R.drawable.expressive_row_selected_middle};
+        mGlassBackground = getContext().getDrawable(
+                (mGlassSelected ? selected : normal)[index]);
+        requestLayout();
+        invalidate();
+    }
+
+    public void setShapeSeed(long seed) {
+        if (mPhotoView != null) {
+            ExpressiveShapes.clip(mPhotoView, seed);
+        }
+        if (mQuickContact != null) {
+            ExpressiveShapes.clip(mQuickContact, seed);
+        }
     }
 
     private void layoutGlassBackground(int width, int height, int leftBound, int rightBound,

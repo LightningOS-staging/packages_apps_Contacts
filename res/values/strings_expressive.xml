@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 LightningOS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+  <string name="expressive_tab_people">People</string>
+  <string name="expressive_tab_favorites">Favorites</string>
+  <string name="expressive_tab_labels">Labels</string>
+  <string name="expressive_tab_manage">Manage</string>
+  <string name="expressive_favorites_empty">Star a contact to see it here</string>
+  <string name="expressive_labels_empty">No labels yet</string>
+  <string name="expressive_create_label">Create label</string>
+  <string name="expressive_duplicates">Find duplicates</string>
+  <string name="expressive_duplicates_summary">Suggests contacts to link</string>
+  <string name="expressive_duplicates_empty">No duplicates found</string>
+  <string name="expressive_duplicates_phone">Same phone number</string>
+  <string name="expressive_duplicates_email">Same email</string>
+  <string name="expressive_duplicates_link">Link</string>
+  <string name="expressive_duplicates_keep">Keep apart</string>
+  <string name="expressive_import">Import</string>
+  <string name="expressive_export">Export</string>
+  <plurals name="expressive_label_count">
+    <item quantity="one">%d person</item>
+    <item quantity="other">%d people</item>
+  </plurals>
+  <string name="expressive_action_call">Call</string>
+  <string name="expressive_action_text">Text</string>
+  <string name="expressive_action_video">Video</string>
+  <string name="expressive_action_email">Email</string>
+</resources>

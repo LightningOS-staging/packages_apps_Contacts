@@ -13,6 +13,10 @@
      See the License for the specific language governing permissions and
      limitations under the License.
 -->
+<!--
+     SPDX-FileCopyrightText: 2026 LightningOS
+     SPDX-License-Identifier: Apache-2.0
+-->
 <resources xmlns:android="http://schemas.android.com/apk/res/android"
            xmlns:tools="http://schemas.android.com/tools">
 
@@ -339,6 +343,9 @@
         since the Alert dialog is private. They are identical anyway. -->
     <style name="ContactsAlertDialogTheme" parent="@style/ContactsDialogThemeBase">
         <item name="android:windowBackground">@drawable/expressive_dialog_background</item>
+        <item name="android:windowMinWidthMajor">100%</item>
+        <item name="android:windowMinWidthMinor">100%</item>
+        <item name="android:windowAnimationStyle">@android:style/Animation.InputMethod</item>
         <item name="android:windowBackgroundBlurRadius">@dimen/expressive_frosted_blur_radius</item>
         <item name="android:backgroundDimAmount">0.25</item>
         <item name="android:forceDarkAllowed">false</item>
@@ -347,6 +354,9 @@
 
     <style name="ContactsAlertDialogThemeAppCompat" parent="Theme.AppCompat.DayNight.Dialog.MinWidth">
         <item name="android:windowBackground">@drawable/expressive_dialog_background</item>
+        <item name="android:windowMinWidthMajor">100%</item>
+        <item name="android:windowMinWidthMinor">100%</item>
+        <item name="android:windowAnimationStyle">@android:style/Animation.InputMethod</item>
         <item name="android:windowBackgroundBlurRadius">@dimen/expressive_frosted_blur_radius</item>
         <item name="android:backgroundDimAmount">0.25</item>
         <item name="android:forceDarkAllowed">false</item>

@@ -13,6 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * SPDX-FileCopyrightText: 2026 LightningOS
+ * SPDX-License-Identifier: Apache-2.0
+ */
 
 package com.android.contacts.list;
 
@@ -54,6 +58,7 @@ public abstract class MultiSelectEntryContactListAdapter extends ContactEntryLis
      */
     public MultiSelectEntryContactListAdapter(Context context, int contactIdColumnIndex) {
         super(context);
+        setCircularPhotos(false);
         mContactIdColumnIndex = contactIdColumnIndex;
     }
 
@@ -156,6 +161,9 @@ public abstract class MultiSelectEntryContactListAdapter extends ContactEntryLis
         final ContactListItemView view = (ContactListItemView) itemView;
         bindViewId(view, cursor, getContactColumnIdIndex());
         bindCheckBox(view, cursor, partition == ContactsContract.Directory.DEFAULT);
+        view.setShapeSeed(cursor.getLong(getContactColumnIdIndex()));
+        view.setGlassSelected(mDisplayCheckBoxes
+                && mSelectedContactIds.contains(cursor.getLong(getContactColumnIdIndex())));
     }
 
     /**
