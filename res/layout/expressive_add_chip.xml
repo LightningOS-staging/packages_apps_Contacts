@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 LightningOS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<TextView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@drawable/expressive_glass_pill"
+    android:clickable="true"
+    android:drawableStart="@drawable/quantum_ic_add_vd_theme_24"
+    android:drawablePadding="6dp"
+    android:drawableTint="@color/expressive_on_surface"
+    android:focusable="true"
+    android:foreground="?android:attr/selectableItemBackground"
+    android:gravity="center_vertical"
+    android:minHeight="48dp"
+    android:paddingStart="12dp"
+    android:paddingEnd="16dp"
+    android:textColor="@color/expressive_on_surface"
+    android:textSize="13sp"
+    android:textStyle="bold"/>

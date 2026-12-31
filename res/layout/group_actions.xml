@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 LightningOS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="8dp"
+    android:paddingEnd="8dp"
+    android:paddingBottom="8dp">
+
+  <TextView
+      android:id="@+id/group_message_all"
+      android:layout_width="0dp"
+      android:layout_height="52dp"
+      android:layout_marginStart="4dp"
+      android:layout_marginEnd="4dp"
+      android:layout_weight="1"
+      android:background="@drawable/expressive_save_pill"
+      android:gravity="center"
+      android:text="@string/expressive_message_all"
+      android:textColor="@color/expressive_on_primary"
+      android:textStyle="bold"/>
+
+  <TextView
+      android:id="@+id/group_email_all"
+      android:layout_width="0dp"
+      android:layout_height="52dp"
+      android:layout_marginStart="4dp"
+      android:layout_marginEnd="4dp"
+      android:layout_weight="1"
+      android:background="@drawable/expressive_save_pill"
+      android:gravity="center"
+      android:text="@string/expressive_email_all"
+      android:textColor="@color/expressive_on_primary"
+      android:textStyle="bold"/>
+</LinearLayout>

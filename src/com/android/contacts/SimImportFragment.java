@@ -13,6 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * SPDX-FileCopyrightText: 2026 LightningOS
+ * SPDX-License-Identifier: Apache-2.0
+ */
 package com.android.contacts;
 
 import android.app.Activity;
@@ -124,6 +128,7 @@ public class SimImportFragment extends Fragment
             LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         final View view = inflater.inflate(R.layout.fragment_sim_import, container, false);
 
+        view.setBackgroundColor(view.getContext().getColor(R.color.expressive_background));
         mAccountHeaderContainer = view.findViewById(R.id.account_header_container);
         mAccountScrolledElevationPixels =
                 getResources().getDimension(R.dimen.contact_list_header_elevation);
@@ -410,6 +415,10 @@ public class SimImportFragment extends Fragment
                 text = (TextView) mInflater.inflate(layoutRes, parent, false);
             }
             text.setText(getItemLabel(getItem(position)));
+            text.setBackgroundResource(getCount() == 1 ? R.drawable.expressive_glass_row_single
+                    : position == 0 ? R.drawable.expressive_glass_row_top
+                    : position == getCount() - 1 ? R.drawable.expressive_glass_row_bottom
+                    : R.drawable.expressive_glass_row_middle);
 
             return text;
         }

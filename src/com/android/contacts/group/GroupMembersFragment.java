@@ -13,6 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License
  */
+/*
+ * SPDX-FileCopyrightText: 2026 LightningOS
+ * SPDX-License-Identifier: Apache-2.0
+ */
 package com.android.contacts.group;
 
 import android.app.Activity;
@@ -615,6 +619,7 @@ public class GroupMembersFragment extends MultiSelectContactsListFragment<GroupM
                 mActivity.getSupportActionBar(), mActivity.getToolbar(),
                         R.string.enter_contact_name);
         mActionBarAdapter.setShowHomeIcon(true);
+        mActionBarAdapter.setShowHomeAsUp(true);
         final ContactsRequest contactsRequest = new ContactsRequest();
         contactsRequest.setActionCode(ContactsRequest.ACTION_GROUP);
         mActionBarAdapter.initialize(savedInstanceState, contactsRequest);
@@ -728,7 +733,6 @@ public class GroupMembersFragment extends MultiSelectContactsListFragment<GroupM
 
         mActivity.setTitle(mGroupMetaData.groupName);
         mActivity.invalidateOptionsMenu();
-        mActivity.updateDrawerGroupMenu(mGroupMetaData.groupId);
 
         // Start loading the group members
         super.startLoading();
@@ -771,6 +775,15 @@ public class GroupMembersFragment extends MultiSelectContactsListFragment<GroupM
                 getResources().getInteger(R.integer.empty_group_view_image_margin_divisor), 0, 0);
         params.gravity = Gravity.CENTER_HORIZONTAL;
         image.setLayoutParams(params);
+
+        final View actions = inflater.inflate(R.layout.group_actions, (ViewGroup) view, false);
+        ((ViewGroup) view).addView(actions, 1);
+        actions.findViewById(R.id.group_message_all).setOnClickListener(button -> sendToGroup(
+                GroupUtil.convertStringSetToLongArray(mGroupMemberContactIds),
+                ContactsUtils.SCHEME_SMSTO, getString(R.string.menu_sendMessageOption)));
+        actions.findViewById(R.id.group_email_all).setOnClickListener(button -> sendToGroup(
+                GroupUtil.convertStringSetToLongArray(mGroupMemberContactIds),
+                ContactsUtils.SCHEME_MAILTO, getString(R.string.menu_sendEmailOption)));
 
         final FrameLayout contactListLayout = (FrameLayout) view.findViewById(R.id.contact_list);
         contactListLayout.addView(emptyGroupView);
