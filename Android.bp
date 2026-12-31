@@ -1,3 +1,8 @@
+//
+// SPDX-FileCopyrightText: 2026 LightningOS
+// SPDX-License-Identifier: Apache-2.0
+//
+
 package {
     default_applicable_licenses: [
         "packages_apps_Contacts_license",
@@ -33,6 +38,7 @@ android_app {
         "com.android.phone.common-lib",
 
         "com.google.android.material_material",
+        "androidx.dynamicanimation_dynamicanimation",
         "androidx.transition_transition",
         "androidx.legacy_legacy-support-v13",
         "androidx.appcompat_appcompat",
