@@ -14,10 +14,15 @@
      See the License for the specific language governing permissions and
      limitations under the License.
 -->
+<!--
+     SPDX-FileCopyrightText: 2026 LightningOS
+     SPDX-License-Identifier: Apache-2.0
+-->
 
 <LinearLayout
         xmlns:android="http://schemas.android.com/apk/res/android"
         android:id="@+id/account_header_container"
+        android:background="@drawable/expressive_glass_pill"
         android:layout_height="wrap_content"
         android:layout_width="match_parent"
         android:minHeight="@dimen/editor_min_line_item_height"

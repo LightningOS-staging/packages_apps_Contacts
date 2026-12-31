@@ -13,12 +13,20 @@
      See the License for the specific language governing permissions and
      limitations under the License.
 -->
+<!--
+     SPDX-FileCopyrightText: 2026 LightningOS
+     SPDX-License-Identifier: Apache-2.0
+-->
 <Button xmlns:android="http://schemas.android.com/apk/res/android"
     style="?android:attr/buttonBarButtonStyle"
     android:id="@+id/editor_menu_save_button"
     android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
+    android:layout_height="48dp"
+    android:layout_marginEnd="8dp"
+    android:background="@drawable/expressive_save_pill"
+    android:paddingStart="24dp"
+    android:paddingEnd="24dp"
     android:text="@string/menu_save"
-    android:textColor="@color/action_bar_button_text_color"
+    android:textColor="@color/expressive_on_primary"
     android:textSize="14sp">
 </Button>

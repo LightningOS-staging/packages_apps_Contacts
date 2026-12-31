@@ -13,6 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * SPDX-FileCopyrightText: 2026 LightningOS
+ * SPDX-License-Identifier: Apache-2.0
+ */
 
 package com.android.contacts.editor;
 
@@ -451,6 +455,11 @@ public class KindSectionView extends LinearLayout {
         mEditors.addView(view);
 
         return view;
+    }
+
+    public CharSequence getKindTitle() {
+        final DataKind kind = mKindSectionData.getDataKind();
+        return kind.titleRes > 0 ? getResources().getString(kind.titleRes) : null;
     }
 
     /**

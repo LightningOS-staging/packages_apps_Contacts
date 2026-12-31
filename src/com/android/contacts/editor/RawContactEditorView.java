@@ -13,6 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * SPDX-FileCopyrightText: 2026 LightningOS
+ * SPDX-License-Identifier: Apache-2.0
+ */
 
 package com.android.contacts.editor;
 
@@ -81,8 +85,7 @@ import java.util.TreeSet;
 /**
  * View to display information from multiple {@link RawContactDelta}s grouped together.
  */
-public class RawContactEditorView extends LinearLayout implements View.OnClickListener,
-    KindSectionView.Listener {
+public class RawContactEditorView extends LinearLayout implements KindSectionView.Listener {
 
     static final String TAG = "RawContactEditorView";
 
@@ -266,14 +269,6 @@ public class RawContactEditorView extends LinearLayout implements View.OnClickLi
         mLegacySectionLinearLayout = (LinearLayout) findViewById(R.id.legacy_fields_container);
         mLegacyKindSectionViews = (LinearLayout) findViewById(R.id.legacy_section_views);
         mMoreFields = findViewById(R.id.more_fields);
-        mMoreFields.setOnClickListener(this);
-    }
-
-    @Override
-    public void onClick(View view) {
-        if (view.getId() == R.id.more_fields) {
-            showAllFields();
-        }
     }
 
     @Override
@@ -543,6 +538,7 @@ public class RawContactEditorView extends LinearLayout implements View.OnClickLi
         addKindSectionViews();
 
         mMoreFields.setVisibility(hasMoreFields() ? View.VISIBLE : View.GONE);
+        bindAddChips();
         addLegacyKindSectionViews();
         if (mIsExpanded) showAllFields();
     }
@@ -942,6 +938,26 @@ public class RawContactEditorView extends LinearLayout implements View.OnClickLi
 
         // Hide the more fields button
         mMoreFields.setVisibility(View.GONE);
+    }
+
+    private void bindAddChips() {
+        final ViewGroup chips = (ViewGroup) mMoreFields;
+        chips.removeAllViews();
+        for (KindSectionView section : mKindSectionViewMap.values()) {
+            final CharSequence title = section.getKindTitle();
+            if (section.getVisibility() == View.VISIBLE || title == null) {
+                continue;
+            }
+            final TextView chip = (TextView) mLayoutInflater.inflate(
+                    R.layout.expressive_add_chip, chips, false);
+            chip.setText(title);
+            chip.setOnClickListener(view -> {
+                section.setHideWhenEmpty(false);
+                section.updateEmptyEditors(/* shouldAnimate =*/ true);
+                chips.removeView(chip);
+            });
+            chips.addView(chip);
+        }
     }
 
     private boolean hasMoreFields() {

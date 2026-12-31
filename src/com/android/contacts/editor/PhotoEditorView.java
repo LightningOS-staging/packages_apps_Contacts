@@ -13,9 +13,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * SPDX-FileCopyrightText: 2026 LightningOS
+ * SPDX-License-Identifier: Apache-2.0
+ */
 
 package com.android.contacts.editor;
 
+import com.android.contacts.widget.ExpressiveShapes;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.net.Uri;
@@ -30,7 +35,6 @@ import com.android.contacts.ContactPhotoManager;
 import com.android.contacts.R;
 import com.android.contacts.model.ValuesDelta;
 import com.android.contacts.util.MaterialColorMapUtils.MaterialPalette;
-import com.android.contacts.util.SchedulingUtils;
 import com.android.contacts.widget.QuickContactImageView;
 
 /**
@@ -85,6 +89,7 @@ public class PhotoEditorView extends RelativeLayout implements View.OnClickListe
     @Override
     protected void onFinishInflate() {
         super.onFinishInflate();
+        ExpressiveShapes.clip(this, 2);
         mPhotoImageView = (QuickContactImageView) findViewById(R.id.photo);
         mPhotoIcon = findViewById(R.id.photo_icon);
         mPhotoIconOverlay = findViewById(R.id.photo_icon_overlay);
@@ -128,42 +133,17 @@ public class PhotoEditorView extends RelativeLayout implements View.OnClickListe
             final Uri photoUri = ContactsContract.DisplayPhoto.CONTENT_URI.buildUpon()
                     .appendPath(photoFileId.toString()).build();
             setFullSizedPhoto(photoUri);
-            adjustDimensions();
-            return;
+                return;
         }
 
         // Use the bitmap image from the values delta
         final Bitmap bitmap = EditorUiUtils.getPhotoBitmap(valuesDelta);
         if (bitmap != null) {
             setPhoto(bitmap);
-            adjustDimensions();
             return;
         }
 
         setDefaultPhoto(mMaterialPalette);
-        adjustDimensions();
-    }
-
-    private void adjustDimensions() {
-        // Follow the same logic as MultiShrinkScroll.initialize
-        SchedulingUtils.doOnPreDraw(this, /* drawNextFrame =*/ false, new Runnable() {
-            @Override
-            public void run() {
-                final int photoHeight, photoWidth;
-                if (mIsTwoPanel) {
-                    photoHeight = getHeight();
-                    photoWidth = (int) (photoHeight * mLandscapePhotoRatio);
-                } else {
-                    // Make the photo slightly shorter that it is wide
-                    photoWidth = getWidth();
-                    photoHeight = (int) (photoWidth / mPortraitPhotoRatio);
-                }
-                final ViewGroup.LayoutParams layoutParams = getLayoutParams();
-                layoutParams.height = photoHeight;
-                layoutParams.width = photoWidth;
-                setLayoutParams(layoutParams);
-            }
-        });
     }
 
     /**
