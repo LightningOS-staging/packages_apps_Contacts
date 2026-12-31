@@ -13,6 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+/*
+ * SPDX-FileCopyrightText: 2026 LightningOS
+ * SPDX-License-Identifier: Apache-2.0
+ */
 
 package com.android.contacts.activities;
 
@@ -48,13 +52,11 @@ import android.widget.ImageButton;
 import android.widget.Toast;
 
 import androidx.annotation.LayoutRes;
-import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.core.content.ContextCompat;
 import androidx.core.os.BundleCompat;
-import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
@@ -63,11 +65,7 @@ import com.android.contacts.AppCompatContactsActivity;
 import com.android.contacts.ContactSaveService;
 import com.android.contacts.R;
 import com.android.contacts.compat.CompatUtils;
-import com.android.contacts.drawer.DrawerFragment;
-import com.android.contacts.drawer.DrawerFragment.DrawerFragmentListener;
-import com.android.contacts.editor.ContactEditorFragment;
 import com.android.contacts.editor.SelectAccountDialogFragment;
-import com.android.contacts.group.GroupListItem;
 import com.android.contacts.group.GroupMembersFragment;
 import com.android.contacts.group.GroupNameEditDialogFragment;
 import com.android.contacts.group.GroupUtil;
@@ -87,7 +85,6 @@ import com.android.contacts.logging.ScreenEvent.ScreenType;
 import com.android.contacts.model.AccountTypeManager;
 import com.android.contacts.model.account.AccountInfo;
 import com.android.contacts.model.account.AccountWithDataSet;
-import com.android.contacts.preference.ContactsPreferenceActivity;
 import com.android.contacts.util.AccountFilterUtil;
 import com.android.contacts.util.Constants;
 import com.android.contacts.util.ImplicitIntentsUtil;
@@ -98,7 +95,6 @@ import com.android.contacts.util.SyncUtil;
 import com.android.contacts.util.ViewUtil;
 import com.android.contacts.widget.FloatingActionButtonController;
 import com.android.contactsbind.FeatureHighlightHelper;
-import com.android.contactsbind.HelpUtils;
 import com.android.contactsbind.ObjectFactory;
 
 import com.google.android.material.snackbar.Snackbar;
@@ -112,7 +108,6 @@ import java.util.concurrent.atomic.AtomicInteger;
  * Displays a list to browse contacts.
  */
 public class PeopleActivity extends AppCompatContactsActivity implements
-        DrawerFragmentListener,
         SelectAccountDialogFragment.Listener {
 
     /** Possible views of Contacts app. */
@@ -141,8 +136,6 @@ public class PeopleActivity extends AppCompatContactsActivity implements
     private static final String KEY_GROUP_URI = "groupUri";
     private static final String KEY_CONTACTS_VIEW = "contactsView";
     private static final String KEY_NEW_GROUP_ACCOUNT = "newGroupAccount";
-
-    private static final long DRAWER_CLOSE_DELAY = 300L;
 
     private ContactsIntentResolver mIntentResolver;
     private ContactsRequest mRequest;
@@ -184,10 +177,7 @@ public class PeopleActivity extends AppCompatContactsActivity implements
 
     private ContactListFilterController mContactListFilterController;
 
-    /** Navigation drawer related */
     private DrawerLayout mDrawerLayout;
-    private DrawerFragment mDrawerFragment;
-    private ContactsActionBarDrawerToggle mToggle;
     private Toolbar mToolbar;
 
     // The account the new group will be created under.
@@ -263,72 +253,6 @@ public class PeopleActivity extends AppCompatContactsActivity implements
         }
     };
 
-    private class ContactsActionBarDrawerToggle extends ActionBarDrawerToggle {
-        private boolean mMenuClickedBefore = SharedPreferenceUtil.getHamburgerMenuClickedBefore(
-                PeopleActivity.this);
-
-        public ContactsActionBarDrawerToggle(AppCompatActivity activity, DrawerLayout drawerLayout,
-                Toolbar toolbar, int openDrawerContentDescRes, int closeDrawerContentDescRes) {
-            super(activity, drawerLayout, toolbar, openDrawerContentDescRes,
-                    closeDrawerContentDescRes);
-        }
-
-        @Override
-        public void onDrawerOpened(View drawerView) {
-            super.onDrawerOpened(drawerView);
-            if (!mMenuClickedBefore) {
-                SharedPreferenceUtil.setHamburgerMenuClickedBefore(PeopleActivity.this);
-                mMenuClickedBefore = true;
-            }
-            drawerView.requestFocus();
-            invalidateOptionsMenu();
-            // Stop search and selection mode like Gmail and Keep. Otherwise, if user switches to
-            // another fragment in navigation drawer, the current search/selection mode will be
-            // overlaid by the action bar of the newly-created fragment.
-            stopSearchAndSelection();
-            updateStatusBarBackground();
-        }
-
-        private void stopSearchAndSelection() {
-            final MultiSelectContactsListFragment listFragment;
-            if (isAllContactsView() || isAccountView()) {
-                listFragment = getListFragment();
-            } else if (isGroupView()) {
-                listFragment = getGroupFragment();
-            } else {
-                listFragment = null;
-            }
-            if (listFragment == null) {
-                return;
-            }
-            final ActionBarAdapter actionBarAdapter = listFragment.getActionBarAdapter();
-            if (actionBarAdapter == null) {
-                return;
-            }
-            if (actionBarAdapter.isSearchMode()) {
-                actionBarAdapter.setSearchMode(false);
-            } else if (actionBarAdapter.isSelectionMode()) {
-                actionBarAdapter.setSelectionMode(false);
-            }
-        }
-
-        @Override
-        public void onDrawerClosed(View view) {
-            super.onDrawerClosed(view);
-            invalidateOptionsMenu();
-        }
-
-        @Override
-        public void onDrawerStateChanged(int newState) {
-            super.onDrawerStateChanged(newState);
-            // Set transparent status bar when drawer starts to move.
-            if (newState != DrawerLayout.STATE_IDLE) {
-                updateStatusBarBackground();
-            }
-        }
-    }
-
-
     public PeopleActivity() {
         mInstanceId = sNextInstanceId.getAndIncrement();
         mIntentResolver = new ContactsIntentResolver(this);
@@ -376,19 +300,7 @@ public class PeopleActivity extends AppCompatContactsActivity implements
         // Add shadow under toolbar.
         ViewUtil.addRectangularOutlineProvider(findViewById(R.id.toolbar_parent), getResources());
 
-        // Set up hamburger button.
         mDrawerLayout = (DrawerLayout) findViewById(R.id.drawer_layout);
-        mDrawerFragment = (DrawerFragment) getFragmentManager().findFragmentById(R.id.drawer);
-        mToggle = new ContactsActionBarDrawerToggle(this, mDrawerLayout, mToolbar,
-                R.string.navigation_drawer_open, R.string.navigation_drawer_close);
-        mDrawerLayout.setDrawerListener(mToggle);
-        // Set fallback handler for when drawer is disabled.
-        mToggle.setToolbarNavigationClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                onBackPressed();
-            }
-        });
 
         // Set up navigation mode.
         if (savedState != null) {
@@ -555,6 +467,8 @@ public class PeopleActivity extends AppCompatContactsActivity implements
         mFloatingActionButtonController = new FloatingActionButtonController(this,
                 mFloatingActionButtonContainer, floatingActionButton);
 
+        ExpressiveDock.bind(this, 0);
+
         invalidateOptionsMenuIfNeeded();
 
         mLayoutRoot = (CoordinatorLayout) findViewById(R.id.root);
@@ -616,10 +530,6 @@ public class PeopleActivity extends AppCompatContactsActivity implements
     protected void onResume() {
         super.onResume();
 
-        if (mDrawerLayout.isDrawerOpen(GravityCompat.START)) {
-            updateStatusBarBackground();
-        }
-
         if (mShouldSwitchToAllContacts) {
             switchToAllContacts();
         }
@@ -667,6 +577,7 @@ public class PeopleActivity extends AppCompatContactsActivity implements
 
     private void initializeFabVisibility() {
         mFloatingActionButtonContainer.setVisibility(shouldHideFab() ? View.GONE : View.VISIBLE);
+        showDock(!shouldHideFab());
         mFloatingActionButtonController.resetIn();
         wasLastFabAnimationScaleIn = !shouldHideFab();
     }
@@ -678,6 +589,17 @@ public class PeopleActivity extends AppCompatContactsActivity implements
                 || isGroupsFragmentInSearchMode())) {
             getToolbar().setNavigationIcon(null);
         }
+    }
+
+    private void showDock(boolean show) {
+        final View dock = findViewById(R.id.expressive_dock);
+        if (dock == null) {
+            return;
+        }
+        dock.setVisibility(show ? View.VISIBLE : View.GONE);
+        final View list = findViewById(R.id.contacts_list_container);
+        list.setPadding(0, 0, 0,
+                show ? getResources().getDimensionPixelSize(R.dimen.expressive_dock_space) : 0);
     }
 
     private boolean shouldHideFab() {
@@ -693,6 +615,7 @@ public class PeopleActivity extends AppCompatContactsActivity implements
         if (mFloatingActionButtonContainer == null) {
             return;
         }
+        showDock(showFab);
         if (showFab) {
             if (!wasLastFabAnimationScaleIn) {
                 mFloatingActionButtonContainer.setVisibility(View.VISIBLE);
@@ -770,14 +693,6 @@ public class PeopleActivity extends AppCompatContactsActivity implements
 
     @Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
-        // If the drawer is open, consume KEYCODE_BACK event only.
-        if (mDrawerLayout.isDrawerOpen(GravityCompat.START)) {
-            if (keyCode == KeyEvent.KEYCODE_BACK) {
-                // Should eventually go to onBackPressed().
-                return super.onKeyDown(keyCode, event);
-            }
-            return false;
-        }
         // Bring up the search UI if the user starts typing
         final int unicodeChar = event.getUnicodeChar();
         if ((unicodeChar != 0)
@@ -795,12 +710,6 @@ public class PeopleActivity extends AppCompatContactsActivity implements
     @Override
     public void onBackPressed() {
         if (!isSafeToCommitTransactions()) {
-            return;
-        }
-
-        // Handle the back event in drawer first.
-        if (mDrawerLayout.isDrawerOpen(GravityCompat.START)) {
-            closeDrawer();
             return;
         }
 
@@ -846,7 +755,6 @@ public class PeopleActivity extends AppCompatContactsActivity implements
         if (!isInThirdLevel()) {
             switchToAllContacts();
         } else {
-            setDrawerLockMode(/* enabled */ true);
             super.onBackPressed();
         }
     }
@@ -1025,7 +933,6 @@ public class PeopleActivity extends AppCompatContactsActivity implements
         popSecondLevel();
         mShouldSwitchToAllContacts = false;
         mCurrentView = ContactsView.ALL_CONTACTS;
-        mDrawerFragment.setNavigationItemChecked(ContactsView.ALL_CONTACTS);
         showFabWithAnimation(/* showFab */ true);
         mContactsListFragment.scrollToTop();
         resetFilter();
@@ -1042,8 +949,9 @@ public class PeopleActivity extends AppCompatContactsActivity implements
 
     // Reset toolbar and status bar color to Contacts theme color.
     private void resetToolBarStatusBarColor() {
-        findViewById(R.id.toolbar_frame).setBackgroundResource(
-                R.drawable.expressive_glass_pill_strong);
+        if (mContactsListFragment != null && mContactsListFragment.getActionBarAdapter() != null) {
+            mContactsListFragment.getActionBarAdapter().refresh();
+        }
         updateStatusBarBackground(ContextCompat.getColor(this, R.color.primary_color_dark));
     }
 
@@ -1079,42 +987,8 @@ public class PeopleActivity extends AppCompatContactsActivity implements
         invalidateOptionsMenu();
     }
 
-    public void updateDrawerGroupMenu(long groupId) {
-        if (mDrawerFragment != null) {
-            mDrawerFragment.updateGroupMenu(groupId);
-        }
-    }
-
-    public void setDrawerLockMode(boolean enabled) {
-        // Prevent drawer from being opened by sliding from the start of screen.
-        mDrawerLayout.setDrawerLockMode(enabled ? DrawerLayout.LOCK_MODE_UNLOCKED
-                : DrawerLayout.LOCK_MODE_LOCKED_CLOSED);
-
-        // Order of these statements matter.
-        // Display back button and disable drawer indicator.
-        if (enabled) {
-            getSupportActionBar().setDisplayHomeAsUpEnabled(false);
-            mToggle.setDrawerIndicatorEnabled(true);
-        } else {
-            mToggle.setDrawerIndicatorEnabled(false);
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        }
-    }
-
     public Toolbar getToolbar() {
         return mToolbar;
-    }
-
-    @Override
-    protected void onPostCreate(Bundle savedInstanceState) {
-        super.onPostCreate(savedInstanceState);
-        mToggle.syncState();
-    }
-
-    @Override
-    public void onConfigurationChanged(Configuration newConfig) {
-        super.onConfigurationChanged(newConfig);
-        mToggle.onConfigurationChanged(newConfig);
     }
 
     protected void onCreateGroupMenuItemClicked() {
@@ -1167,83 +1041,6 @@ public class PeopleActivity extends AppCompatContactsActivity implements
     public void onAccountSelectorCancelled() {
     }
 
-    // Implementation of DrawerFragmentListener
-    @Override
-    public void onDrawerItemClicked(){
-        closeDrawer();
-    }
-
-    @Override
-    public void onContactsViewSelected(ContactsView mode) {
-        if (mode == ContactsView.ALL_CONTACTS) {
-            switchToAllContacts();
-        } else if (mode == ContactsView.ASSISTANT) {
-            launchAssistant();
-        } else {
-            throw new IllegalStateException("Unknown view " + mode);
-        }
-    }
-
-    @Override
-    public void onCreateLabelButtonClicked() {
-        onCreateGroupMenuItemClicked();
-    }
-
-    @Override
-    public void onOpenSettings() {
-        new Handler().postDelayed(new Runnable() {
-            @Override
-            public void run() {
-                startActivity(createPreferenceIntent());
-            }
-        }, DRAWER_CLOSE_DELAY);
-    }
-
-    @Override
-    public void onLaunchHelpFeedback() {
-        HelpUtils.launchHelpAndFeedbackForMainScreen(this);
-    }
-
-    @Override
-    public void onGroupViewSelected(GroupListItem groupListItem) {
-        onGroupMenuItemClicked(groupListItem.getGroupId());
-    }
-
-    @Override
-    public void onAccountViewSelected(ContactListFilter filter) {
-        final Intent intent = new Intent();
-        intent.putExtra(AccountFilterActivity.EXTRA_CONTACT_LIST_FILTER, filter);
-        onFilterMenuItemClicked(intent);
-    }
-
-    /*
-     * Behavior when select MyInfo on Navigation drawer.
-     * Launch in the same way as from Settings->MyInfo.
-     * Refer to DisplayOptionsPreferenceFragment's onPreferenceClick.
-     */
-    @Override
-    public void onProfileViewSelected(long profileContactId) {
-        if (profileContactId != -1) {
-            final Uri uri = ContentUris.withAppendedId(ContactsContract.Contacts.CONTENT_URI,
-                    profileContactId);
-            ImplicitIntentsUtil.startQuickContact(this, uri, ScreenType.ME_CONTACT);
-        } else {
-            final Intent intent = new Intent(Intent.ACTION_INSERT,
-                    ContactsContract.Contacts.CONTENT_URI);
-            intent.putExtra(ContactEditorFragment.INTENT_EXTRA_NEW_LOCAL_PROFILE, true);
-            ImplicitIntentsUtil.startActivityInApp(this, intent);
-        }
-    }
-
-    /*
-     * Behavior when select Emergency information on Navigation drawer.
-     */
-    @Override
-    public void onEmergencyViewSelected() {
-        ImplicitIntentsUtil.startActivityOutsideApp(this,
-                ImplicitIntentsUtil.getIntentForEmergencyInfo(this));
-    }
-
     public boolean isGroupView() {
         return mCurrentView == ContactsView.GROUP_VIEW;
     }
@@ -1288,17 +1085,6 @@ public class PeopleActivity extends AppCompatContactsActivity implements
                 TAG_SECOND_LEVEL, FragmentManager.POP_BACK_STACK_INCLUSIVE);
         mMembersFragment = null;
         resetToolBarStatusBarColor();
-    }
-
-    public void closeDrawer() {
-        mDrawerLayout.closeDrawer(GravityCompat.START);
-    }
-
-    private Intent createPreferenceIntent() {
-        final Intent intent = new Intent(this, ContactsPreferenceActivity.class);
-        intent.putExtra(ContactsPreferenceActivity.EXTRA_NEW_LOCAL_PROFILE,
-                ContactEditorFragment.INTENT_EXTRA_NEW_LOCAL_PROFILE);
-        return intent;
     }
 
 

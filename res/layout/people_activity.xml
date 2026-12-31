@@ -13,6 +13,10 @@
      See the License for the specific language governing permissions and
      limitations under the License.
 -->
+<!--
+     SPDX-FileCopyrightText: 2026 LightningOS
+     SPDX-License-Identifier: Apache-2.0
+-->
 
 <androidx.coordinatorlayout.widget.CoordinatorLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
@@ -31,7 +35,10 @@
     <FrameLayout
         android:id="@+id/contacts_list_container"
         android:layout_height="match_parent"
+        android:paddingBottom="@dimen/expressive_dock_space"
         android:layout_width="match_parent" />
+
+    <include layout="@layout/expressive_dock" />
 
     <include layout="@layout/floating_action_button" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
