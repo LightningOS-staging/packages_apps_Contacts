@@ -35,6 +35,7 @@ import android.widget.ListAdapter;
 import android.widget.TextView;
 
 import com.android.contacts.R;
+import com.android.contacts.widget.ExpressiveMaterial;
 
 public final class LightningSettingsStyle {
 
@@ -272,8 +273,10 @@ public final class LightningSettingsStyle {
     private final int[] colors = new int[3];
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final float blur;
+    private final boolean plain;
 
     BackdropDrawable(Context context) {
+      plain = ExpressiveMaterial.get(context) == ExpressiveMaterial.SOLID;
       background = context.getColor(R.color.lightning_background);
       int[] paths = {
         R.string.lightning_path_cookie, R.string.lightning_path_clover, R.string.lightning_path_sunny
@@ -319,7 +322,7 @@ public final class LightningSettingsStyle {
       canvas.drawColor(background);
       int width = bounds.width();
       int height = bounds.height();
-      if (width == 0 || height == 0) {
+      if (plain || width == 0 || height == 0) {
         return;
       }
       for (int i = 0; i < shapes.length; i++) {

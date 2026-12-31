@@ -11,8 +11,6 @@
   <color name="lightning_primary">@android:color/system_accent1_600</color>
   <color name="lightning_secondary_container">@android:color/system_accent2_100</color>
   <color name="lightning_on_secondary_container">@android:color/system_accent2_900</color>
-  <color name="lightning_glass">#6BFFFFFF</color>
-  <color name="lightning_glass_stroke">#A6FFFFFF</color>
   <color name="lightning_blob_primary">@android:color/system_accent1_200</color>
   <color name="lightning_blob_secondary">@android:color/system_accent2_200</color>
   <color name="lightning_blob_tertiary">@android:color/system_accent3_200</color>

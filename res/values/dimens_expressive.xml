@@ -15,4 +15,5 @@
   <dimen name="expressive_section_text_size">13sp</dimen>
   <dimen name="expressive_backdrop_blur_radius">14dp</dimen>
   <dimen name="expressive_frosted_blur_radius">40dp</dimen>
+  <dimen name="expressive_dock_space">88dp</dimen>
 </resources>
