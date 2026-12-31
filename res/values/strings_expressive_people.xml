@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 LightningOS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+  <string name="expressive_search_contacts">Search contacts</string>
+  <string name="expressive_all">All</string>
+  <string name="expressive_my_info">My info</string>
+  <string name="expressive_link_contacts">Link contacts</string>
+  <string name="expressive_link_contacts_summary">Join two contacts by hand</string>
+  <string name="expressive_join_banner">Pick the contact that is also %s</string>
+  <string name="expressive_message_all">Message all</string>
+  <string name="expressive_email_all">Email all</string>
+  <plurals name="expressive_contact_count">
+    <item quantity="one">%d contact</item>
+    <item quantity="other">%d contacts</item>
+  </plurals>
+</resources>
